@@ -1,0 +1,16 @@
+module(load="imudp")
+
+ruleset(name="paloalto") {
+    action(
+        type="omfwd"
+        target="127.0.0.1"
+        port="2514"
+        protocol="udp"
+    )
+}
+
+input(
+    type="imudp"
+    port="1514"
+    ruleset="paloalto"
+)
