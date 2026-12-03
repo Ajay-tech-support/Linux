@@ -1,16 +1,25 @@
 module(load="imudp")
 
+# Three Palo Alto firewalls
 ruleset(name="paloalto") {
-    action(
-        type="omfwd"
-        target="127.0.0.1"
-        port="2514"
-        protocol="udp"
-    )
+    action(type="omfwd"
+           target="127.0.0.1"
+           port="2514"
+           protocol="udp")
 }
+input(type="imudp" port="1514" ruleset="paloalto")
 
-input(
-    type="imudp"
-    port="1514"
-    ruleset="paloalto"
-)
+# Cisco Switch
+ruleset(name="cisco") {
+    action(type="omfwd"
+           target="127.0.0.1"
+           port="2516"
+           protocol="udp")
+}
+input(type="imudp" port="1515" ruleset="cisco")
+
+# Ubuntu local logs
+*.* action(type="omfwd"
+           target="127.0.0.1"
+           port="2514"
+           protocol="udp")
